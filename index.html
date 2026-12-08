@@ -42,12 +42,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .opt:disabled{cursor:default}
 .opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
 .opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
-.opt.dim{opacity:.55}
+.opt.dim{display:none}
+.answered .photo{max-height:27svh}.answered .q{display:none}.answered .opt{min-height:46px}
+.answered .row{margin-top:8px}.answered .fact{margin-top:8px}.answered .fact p{font-size:14px;line-height:1.4}
 .shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .fact{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .fact h3{font-size:18px;margin:0 0 2px}.fact p{margin:0;font-size:15px;color:var(--mute)}
-.gain{font-family:'Work Sans',sans-serif;font-size:15px;color:var(--ok);font-weight:600}
+.gain{font-family:'Work Sans',sans-serif;font-size:15px;color:var(--ok);font-weight:600}.left{font-family:'Work Sans',sans-serif;font-size:14px;color:var(--mute);font-weight:500}.sub .pts{font-size:15px;font-family:'Work Sans',sans-serif;color:var(--ink)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.row button{flex:1;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600}
 .row .pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:10px}
@@ -88,22 +90,22 @@ let LANG=(()=>{try{const v=localStorage.getItem('pc_lang');if(v)return v;}catch(
 const TX={
 en:{h1:'Post<span>card</span>',puz:'Challenge #',archn:'Archive #',run:'Round ',pts:' pts',rec:'Record ',qc:'Which city is this?',qm:'Which monument is this?',
 loading:'Loading photo…',photo:'Photo',right:['Correct!','Spot on!','Exactly!','Nice!'],wrongT:'Not this one',timeT:'Time\'s up!',
-nextQ:'Next photo →',nextR:'Next round →',seeRes:'See result →',done:'Postcard sent!',doneP:(k)=>'You got '+k+' of 5 places.',
+nextR:'Next photo →',seeRes:'See result →',done:'Postcard sent!',doneP:(l,k)=>'You reached photo '+l+' and got '+k+' right.',photoN:'Photo ',left:n=>'· '+n+(n===1?' life left':' lives left'),
 st:['Played','Avg','Streak','Best'],copy:'Copy result',copied:'Copied ✓',sel:'Copy this text:',next:'Next challenge in ',loc:'en-GB',today:'Today · ',
-over:'Game over',timeup:'Time\'s up — game over',score:'Score',best:'Record',newrec:'🎉 New record!',again:'Play again',playRun:'Round mode →',
+over:'Game over',timeup:'Time\'s up — game over',score:'Score',best:'Best',newrec:'🎉 New record!',again:'Play again',playRun:'Round mode →',
 nick:'Your nickname',save:'Save',saved:'Saved ✓',savedTip:'Saved! See the 🏆 Top 10 at the top.',topSub:'Best Round mode scores, worldwide.',topSubL:'Best scores on this device.',noTop:'No scores yet — be the first!',yourRec:'Your record: ',topLoad:'Loading…',
-archH:'Archive',archP:'Past daily challenges, and Round mode.',runMode:'🔁 Round mode',runSub:'Endless · gets harder',solved:'Done ✅',prog:'In progress',newp:'New',
+archH:'Archive',archP:'Past daily challenges, and Round mode.',runMode:'🔁 Round mode',runSub:'New photos · Top 10',solved:'Done ✅',prog:'In progress',newp:'New',
 gain:p=>'+'+p+' pts',
-help:'<h2>How to play</h2><p>You see a <b>photo</b> of a famous <b>city</b> or <b>monument</b>, and <b>3 options</b>. Only one is right.</p><p>You have <b>10 seconds</b> for each photo. The timer starts when the photo appears.</p><p><b>Daily challenge:</b> 5 photos, from easy to hard — the same for everyone today.</p><p><b>🔁 Round mode:</b> one mistake and it\'s over. Each round is harder and worth more points. Save your nickname and get into the 🏆 Top 10.</p><p style="font-size:13px;color:var(--mute)">Photos: Wikimedia Commons (tap the credit after answering).</p>',play:'Let\'s go',share:'Postcard'},
+help:'<h2>How to play</h2><p>You see a <b>photo</b> of a famous <b>city</b> or <b>monument</b>, and <b>3 options</b>. Only one is right.</p><p>You have <b>10 seconds</b> for each photo. The timer starts when the photo appears.</p><p>Each photo is harder and worth more points. You have <b>3 lives</b> ❤️❤️❤️: you can miss twice, the 3rd mistake ends the game.</p><p><b>Daily challenge:</b> the same photos for everyone today.</p><p><b>🔁 Round mode:</b> new photos every time. Save your nickname and get into the 🏆 Top 10.</p><p style="font-size:13px;color:var(--mute)">Photos: Wikimedia Commons (tap the credit after answering).</p>',play:'Let\'s go',share:'Postcard'},
 pt:{h1:'Post<span>card</span>',puz:'Desafio n.º ',archn:'Arquivo n.º ',run:'Ronda ',pts:' pts',rec:'Recorde ',qc:'Que cidade é esta?',qm:'Que monumento é este?',
 loading:'A carregar a foto…',photo:'Foto',right:['Certo!','Na mouche!','Exato!','Boa!'],wrongT:'Não é esta',timeT:'Acabou o tempo!',
-nextQ:'Próxima foto →',nextR:'Próxima ronda →',seeRes:'Ver resultado →',done:'Postal enviado!',doneP:(k)=>'Acertaste '+k+' de 5 sítios.',
+nextR:'Próxima foto →',seeRes:'Ver resultado →',done:'Postal enviado!',doneP:(l,k)=>'Chegaste à foto '+l+' e acertaste '+k+'.',photoN:'Foto ',left:n=>'· '+(n===1?'resta 1 vida':'restam '+n+' vidas'),
 st:['Jogos','Média','Série','Recorde'],copy:'Copiar resultado',copied:'Copiado ✓',sel:'Copia este texto:',next:'Próximo desafio daqui a ',loc:'pt-PT',today:'Hoje · ',
 over:'Fim de jogo',timeup:'Acabou o tempo — fim de jogo',score:'Pontos',best:'Recorde',newrec:'🎉 Novo recorde!',again:'Tenta de novo',playRun:'Modo Ronda →',
 nick:'A tua alcunha',save:'Guardar',saved:'Guardado ✓',savedTip:'Guardado! Vê o 🏆 Top 10 lá em cima.',topSub:'Melhores pontuações do Modo Ronda, no mundo inteiro.',topSubL:'Melhores pontuações neste aparelho.',noTop:'Ainda não há pontuações — sê o primeiro!',yourRec:'O teu recorde: ',topLoad:'A carregar…',
-archH:'Arquivo',archP:'Desafios diários anteriores e Modo Ronda.',runMode:'🔁 Modo Ronda',runSub:'Sem fim · cada vez mais difícil',solved:'Feito ✅',prog:'Em curso',newp:'Novo',
+archH:'Arquivo',archP:'Desafios diários anteriores e Modo Ronda.',runMode:'🔁 Modo Ronda',runSub:'Fotos novas · Top 10',solved:'Feito ✅',prog:'Em curso',newp:'Novo',
 gain:p=>'+'+p+' pts',
-help:'<h2>Como jogar</h2><p>Aparece uma <b>foto</b> de uma <b>cidade</b> ou de um <b>monumento</b> famoso, e <b>3 opções</b>. Só uma está certa.</p><p>Tens <b>10 segundos</b> por foto. O tempo começa quando a foto aparece.</p><p><b>Desafio diário:</b> 5 fotos, das fáceis às difíceis — iguais para toda a gente hoje.</p><p><b>🔁 Modo Ronda:</b> um erro e acabou. Cada ronda é mais difícil e vale mais pontos. Guarda a tua alcunha e entra no 🏆 Top 10.</p><p style="font-size:13px;color:var(--mute)">Fotos: Wikimedia Commons (toca no crédito depois de responder).</p>',play:'Vamos lá',share:'Postcard'}};
+help:'<h2>Como jogar</h2><p>Aparece uma <b>foto</b> de uma <b>cidade</b> ou de um <b>monumento</b> famoso, e <b>3 opções</b>. Só uma está certa.</p><p>Tens <b>10 segundos</b> por foto. O tempo começa quando a foto aparece.</p><p>Cada foto é mais difícil e vale mais pontos. Tens <b>3 vidas</b> ❤️❤️❤️: podes falhar duas vezes, ao 3.º erro acaba.</p><p><b>Desafio diário:</b> as mesmas fotos para toda a gente hoje.</p><p><b>🔁 Modo Ronda:</b> fotos novas de cada vez. Guarda a tua alcunha e entra no 🏆 Top 10.</p><p style="font-size:13px;color:var(--mute)">Fotos: Wikimedia Commons (toca no crédito depois de responder).</p>',play:'Vamos lá',share:'Postcard'}};
 const L=()=>TX[LANG];
 const nm=i=>LANG==='pt'?IT[i][3]:IT[i][2];
 const wh=i=>LANG==='pt'?IT[i][5]:IT[i][4];
@@ -165,33 +167,35 @@ const SFX=(()=>{let ctx=null,noise=null;
 
 
 /* ---------- state ---------- */
-/* S: one set of photos. q=[item], o=[[opts]], d=[difficulty], a=[answer index | -1 timeout], i=current, ph='q'|'a', t0=timer start */
-let MODE='daily',N=TODAY,S=null,RUN=null;
-const TLIM=10000;
-function dailySet(n){const r=rng(n*7717+3),D=[1,3,5,7,10],q=[],o=[],ks=[];
-  D.forEach(d=>{const t=tierFor(d,r);let c=IT.map((_,i)=>i).filter(i=>i<DAILY_N&&IT[i][7]===t&&!ks.includes(IT[i][11]));
-    const want=q.length%2?'m':'c';const cw=c.filter(i=>IT[i][0]===want);if(cw.length)c=cw;
-    const a=c[Math.floor(r()*c.length)];q.push(a);ks.push(IT[a][11]);o.push(makeOpts(a,d,r));});
-  return {q,o,d:D,a:[],i:0,ph:'q',t0:0};}
-function loadDaily(n){MODE='daily';N=n;S=store.get('pc_d_'+n,null);if(!S||!S.q){S=dailySet(n);}save();render();window.scrollTo({top:0});}
-function newRunQ(){const d=RUN.level,r=rng(Math.floor(Math.random()*1e9)),t=tierFor(d,Math.random);
-  let seen=store.get('pc_seen',[]);
+/* Both modes, same rules: one photo per round, harder each round, 3 lives (2 mistakes allowed, the 3rd ends it).
+   Daily: same photos for everyone that day. Round mode: random photos, counts for the Top 10.
+   RUN={mode,n,level,score,miss,over,used:[keys],h:[1|0]}  S={q:[item],o:[[opts]],d:[level],a:[pick|-1],i:0,ph,t0} */
+let RUN=null,S=null;
+const TLIM=10000,LIVES=3;
+const dkey=n=>'pc_day_'+n;
+function newQ(){const d=RUN.level,daily=RUN.mode==='daily';
+  const r=daily?rng(RUN.n*7717+d*131+5):rng(Math.floor(Math.random()*1e9));
+  const t=tierFor(d,r);let seen=daily?[]:store.get('pc_seen',[]);
   const ok=i=>i<DAILY_N&&!RUN.used.includes(IT[i][11]);
   let c=IT.map((_,i)=>i).filter(i=>ok(i)&&IT[i][7]===t&&!seen.includes(IT[i][11]));
-  if(!c.length){seen=seen.filter(k=>!IT.some((x,i)=>x[7]===t&&x[11]===k));c=IT.map((_,i)=>i).filter(i=>ok(i)&&IT[i][7]===t);}
+  if(!c.length&&!daily){seen=seen.filter(k=>!IT.some(x=>x[7]===t&&x[11]===k));c=IT.map((_,i)=>i).filter(i=>ok(i)&&IT[i][7]===t);}
   if(!c.length)c=IT.map((_,i)=>i).filter(ok);
   if(!c.length){RUN.used=[];c=IT.map((_,i)=>i).filter(i=>i<DAILY_N);}
-  /* alternate cities and monuments a little */
-  const want=Math.random()<.5?'c':'m',cw=c.filter(i=>IT[i][0]===want);if(cw.length)c=cw;
-  const a=c[Math.floor(Math.random()*c.length)];RUN.used.push(IT[a][11]);seen.push(IT[a][11]);store.set('pc_seen',seen);
+  const want=r()<.5?'c':'m',cw=c.filter(i=>IT[i][0]===want);if(cw.length)c=cw;  /* mix cities and monuments */
+  const a=c[Math.floor(r()*c.length)];RUN.used.push(IT[a][11]);
+  if(!daily){seen.push(IT[a][11]);store.set('pc_seen',seen);}
   S={q:[a],o:[makeOpts(a,d,r)],d:[d],a:[],i:0,ph:'q',t0:0};}
-function loadRun(cont){MODE='run';if(!cont||!RUN||RUN.over)RUN={level:1,score:0,over:false,used:[]};newRunQ();save();render();window.scrollTo({top:0});}
-function resumeRun(){const d=store.get('pc_run',null);if(d&&d.RUN&&!d.RUN.over&&d.S){MODE='run';RUN=d.RUN;S=d.S;render();window.scrollTo({top:0});return true;}return false;}
-function save(){if(MODE==='run')store.set('pc_run',{RUN,S});else store.set('pc_d_'+N,S);}
+function save(){const v={RUN,S};if(RUN.mode==='daily')store.set(dkey(RUN.n),v);else store.set('pc_run',v);}
+function loadDaily(n){const v=store.get(dkey(n),null);
+  if(v&&v.RUN&&v.S){RUN=v.RUN;S=v.S;}else{RUN={mode:'daily',n,level:1,score:0,miss:0,over:false,used:[],h:[]};newQ();save();}
+  render();window.scrollTo({top:0});}
+function loadRun(cont){if(!cont||!RUN||RUN.mode!=='run'||RUN.over)RUN={mode:'run',level:1,score:0,miss:0,over:false,used:[],h:[]};newQ();save();render();window.scrollTo({top:0});}
+function resumeRun(){const v=store.get('pc_run',null);if(v&&v.RUN&&!v.RUN.over&&v.S){RUN=v.RUN;S=v.S;render();window.scrollTo({top:0});return true;}return false;}
 const cur=()=>S.q[S.i];
-const finished=()=>MODE==='daily'?S.a.length>=5&&S.ph==='a'&&S.i>=4:false;
+const hearts=()=>'❤️'.repeat(Math.max(0,LIVES-RUN.miss))+'🤍'.repeat(Math.min(LIVES,RUN.miss));
 
 /* ---------- timer ---------- */
+let READY=false;
 function tick(){const el=$('timer');if(!el)return;
   if(S&&S.ph==='q'&&!S.t0&&READY&&!$('over').classList.contains('on')){S.t0=Date.now();save();}
   if(!S||S.ph!=='q'||!S.t0){el.hidden=!S||S.ph!=='q';if(!el.hidden){$('tbar').style.width='100%';$('tsec').textContent='⏱ 10s';el.classList.remove('low');}return;}
@@ -203,66 +207,63 @@ setInterval(tick,100);
 
 /* ---------- photo ---------- */
 function preload(i){const im=new Image();im.referrerPolicy='no-referrer';im.src=IT[i][1];}
-let READY=false;
 function photoLoaded(){READY=true;const im=$('pic');im&&im.classList.add('on');const l=$('ld');l&&(l.style.display='none');}
 function photoFailed(){/* swap in another photo of the same level, no penalty */
-  if(!S||S.ph!=='q')return;const a=cur(),t=IT[a][7],r=rng(a*31+S.i+7);
-  const c=IT.map((_,i)=>i).filter(i=>i<DAILY_N&&i!==a&&IT[i][7]===t&&IT[i][0]===IT[a][0]&&!S.q.includes(i));if(!c.length)return;
-  const b=c[Math.floor(r()*c.length)];S.q[S.i]=b;S.o[S.i]=makeOpts(b,S.d[S.i],r);S.t0=0;save();render();}
+  if(!S||S.ph!=='q')return;const a=cur(),t=IT[a][7],r=rng(a*31+RUN.level+7);
+  const c=IT.map((_,i)=>i).filter(i=>i<DAILY_N&&i!==a&&IT[i][7]===t&&IT[i][0]===IT[a][0]&&!RUN.used.includes(IT[i][11]));if(!c.length)return;
+  const b=c[Math.floor(r()*c.length)];RUN.used.push(IT[b][11]);S.q[0]=b;S.o[0]=makeOpts(b,RUN.level,r);S.t0=0;save();render();}
 
 /* ---------- render ---------- */
 function render(){const T=L();document.documentElement.lang=LANG;
   $('h1').innerHTML=T.h1;$('bLang').textContent=LANG==='pt'?'EN':'PT';
-  if(MODE==='run'){$('title').textContent=T.run+RUN.level+' · '+RUN.score+T.pts;$('dots').innerHTML='';$('date').textContent=T.rec+store.get('pc_best',0)+T.pts;}
-  else{$('title').textContent=(N===TODAY?T.puz:T.archn)+N;
-    $('dots').innerHTML=[0,1,2,3,4].map(k=>'<i class="'+(k<S.a.length?(S.a[k]===S.q[k]?'ok':'no'):(k===S.i?'cur':''))+'"></i>').join('');
-    $('date').textContent=(stats.streak?'🔥 '+stats.streak+' · ':'')+dateOf(N).toLocaleDateString(T.loc,{day:'numeric',month:'short'});}
-  if(MODE==='daily'&&S.done){showDailyResult();return;}
-  if(MODE==='run'&&RUN.over&&S.ph==='a'&&S.showOver){showRunOver();return;}
-  const a=cur(),opts=S.o[S.i],ans=S.ph==='a',pick=S.a[S.i];
+  $('title').textContent=RUN.mode==='daily'?(RUN.n===TODAY?T.puz:T.archn)+RUN.n:T.runMode;
+  $('dots').textContent='';
+  $('date').innerHTML=(RUN.over&&S.showOver?'':T.photoN+RUN.level+' · ')+'<b class="pts">'+RUN.score+T.pts+'</b> · '+hearts();
+  if(RUN.over&&S.showOver){RUN.mode==='daily'?showDailyResult():showRunOver();return;}
+  const a=cur(),opts=S.o[0],ans=S.ph==='a',pick=S.a[0];
   let h='<div class="photo"><div class="bg" style="background-image:url(&quot;'+esc(IT[a][1])+'&quot;)"></div><img id="pic" alt="" referrerpolicy="no-referrer" src="'+esc(IT[a][1])+'"><div class="ld" id="ld">'+T.loading+'</div>'+
     (ans?'<a class="cr" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(IT[a][10])+'">📷 Wikimedia Commons</a>':'')+'</div>'+
     '<div class="timer" id="timer" hidden><div class="tbar"><i id="tbar"></i></div><span id="tsec"></span></div>'+
     '<p class="q">'+(IT[a][0]==='c'?T.qc:T.qm)+'</p><div class="opts" id="opts">'+
     opts.map(i=>{let c='opt';if(ans){if(i===a)c+=' ok';else if(i===pick)c+=' no';else c+=' dim';}
       return '<button class="'+c+'" data-i="'+i+'"'+(ans?' disabled':'')+'>'+esc(nm(i))+(IT[i][0]==='m'?'<small>'+esc(wh(i))+'</small>':'')+'</button>';}).join('')+'</div>';
-  if(ans){const ok=pick===a,T2=T;
-    h+='<div class="fact"><h3>'+(ok?'✅ '+T2.right[(S.i+RUN_LV())%4]:(pick===-1?'⏱ '+T2.timeT:'❌ '+T2.wrongT))+(ok&&MODE==='run'?' <span class="gain">'+T2.gain(S.gain||0)+'</span>':'')+'</h3>'+
-      '<p><b>'+esc(nm(a))+'</b>'+(IT[a][0]==='c'?' · '+esc(wh(a)):' · '+esc(wh(a)))+(fact(a)?'. '+esc(fact(a)):'')+'</p></div>';
-    let lbl,id='bNext';
-    if(MODE==='run')lbl=RUN.over?T.seeRes:T.nextR;else lbl=S.i>=4?T.seeRes:T.nextQ;
-    h+='<div class="row"><button class="pri" id="bNext">'+lbl+'</button></div>';}
-  $('game').innerHTML=h;READY=false;
+  if(ans){const ok=pick===a;
+    h+='<div class="row"><button class="pri" id="bNext">'+(RUN.over?T.seeRes:T.nextR)+'</button></div>';
+    h+='<div class="fact"><h3>'+(ok?'✅ '+T.right[RUN.level%4]+' <span class="gain">'+T.gain(S.gain||0)+'</span>':(pick===-1?'⏱ '+T.timeT:'❌ '+T.wrongT)+(RUN.over?'':' <span class="left">'+T.left(LIVES-RUN.miss)+'</span>'))+'</h3>'+
+      '<p><b>'+esc(nm(a))+'</b> · '+esc(wh(a))+(fact(a)?'. '+esc(fact(a)):'')+'</p></div>';}
+  $('game').innerHTML=h;$('game').className=ans?'answered':'';READY=false;
   const im=$('pic');im.onload=photoLoaded;im.onerror=photoFailed;if(im.complete&&im.naturalWidth)photoLoaded();
-  if(ans){$('bNext').onclick=next;}
-  /* preload the next daily photo */
-  if(MODE==='daily'&&S.i<4)preload(S.q[S.i+1]);
+  if(ans)$('bNext').onclick=next;
   tick.last=null;tick();}
-const RUN_LV=()=>MODE==='run'?RUN.level:0;
-$('game').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)answer(+b.dataset.i,b);});
-function answer(i,btn){if(!S||S.ph!=='q')return;if(i!==-1&&!S.t0)return;/* no answers before the photo shows */
-  const a=cur();S.a[S.i]=i;S.ph='a';const ok=i===a;
-  if(MODE==='run'){if(ok){S.gain=RUN.level*10;RUN.score+=S.gain;SFX.clap();}
-    else{RUN.over=true;S.timeout=i===-1;const b=store.get('pc_best',0);RUN.newRec=RUN.score>b;if(RUN.newRec)store.set('pc_best',RUN.score);SFX.lose();gc('postcard-round-over-L'+RUN.level,'postcard round over');}}
-  else{ok?SFX.clap():SFX.wrong();}
+$('game').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)answer(+b.dataset.i);});
+function answer(i){if(!S||S.ph!=='q')return;if(i!==-1&&!S.t0)return;/* no answers before the photo shows */
+  const a=cur();S.a[0]=i;S.ph='a';const ok=i===a;
+  if(ok){S.gain=RUN.level*10;RUN.score+=S.gain;RUN.h.push(1);SFX.clap();}
+  else{RUN.miss++;RUN.h.push(0);
+    if(RUN.miss>=LIVES){RUN.over=true;S.timeout=i===-1;
+      if(RUN.mode==='run'){const b=store.get('pc_best',0);RUN.newRec=RUN.score>b;if(RUN.newRec)store.set('pc_best',RUN.score);gc('postcard-round-over-L'+RUN.level,'postcard round over');}
+      else{finishDaily();}
+      SFX.lose();}
+    else SFX.wrong();}
   save();document.activeElement&&document.activeElement.blur();render();
   if(!ok){const o=$('opts');o&&o.classList.add('shake');}}
-function next(){if(MODE==='run'){if(RUN.over){S.showOver=true;save();render();}else{RUN.level++;loadRun(true);}return;}
-  if(S.i<4){S.i++;S.ph='q';S.t0=0;save();render();window.scrollTo({top:0});return;}
-  S.done=true;const k=S.a.filter((x,j)=>x===S.q[j]).length;
-  if(N===TODAY&&!S.counted){S.counted=true;stats.played++;stats.pts+=k;stats.streak=stats.last===N-1?stats.streak+1:1;stats.last=N;stats.best=Math.max(stats.best,stats.streak);store.set('pc_stats',stats);}
-  gc('postcard-daily-'+k,'postcard daily done');save();render();}
+function next(){if(RUN.over){S.showOver=true;save();render();window.scrollTo({top:0});return;}
+  RUN.level++;newQ();save();render();window.scrollTo({top:0});
+  /* the next daily photo is known: warm it up */
+}
+function finishDaily(){const n=RUN.n;gc('postcard-daily-L'+RUN.level,'postcard daily done');
+  if(n===TODAY&&!RUN.counted){RUN.counted=true;stats.played++;stats.top=Math.max(stats.top||0,RUN.score);stats.streak=stats.last===n-1?stats.streak+1:1;stats.last=n;stats.best=Math.max(stats.best,stats.streak);store.set('pc_stats',stats);}}
 function untilMidnight(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.floor((m-n)/1000);return Math.floor(s/3600)+'h '+String(Math.floor(s%3600/60)).padStart(2,'0')+'m';}
-const squares=()=>S.q.map((a,j)=>S.a[j]===a?'🟩':'🟥').join('');
-function showDailyResult(){const T=L(),k=S.a.filter((x,j)=>x===S.q[j]).length;
-  $('game').innerHTML='<div class="res"><h2>'+T.done+'</h2><p>'+T.doneP(k)+'</p><div class="big">'+squares()+'</div>'+
-    '<div class="stats"><div><b>'+stats.played+'</b><span>'+T.st[0]+'</span></div><div><b>'+(stats.played?(stats.pts/stats.played).toFixed(1):0)+'</b><span>'+T.st[1]+'</span></div><div><b>'+stats.streak+'</b><span>'+T.st[2]+'</span></div><div><b>'+stats.best+'</b><span>'+T.st[3]+'</span></div></div>'+
-    '<div class="row"><button class="pri" id="bShare">'+T.copy+'</button><button id="bRun">'+T.playRun+'</button></div>'+(N===TODAY?'<p class="next">'+T.next+untilMidnight()+'</p>':'')+'</div>';
-  $('bShare').onclick=()=>{const t=T.share+' #'+N+' '+k+'/5\n'+squares()+(stats.streak&&N===TODAY?'\n🔥 '+stats.streak:'')+'\n'+location.href.split('#')[0];
+const squares=()=>{const h=RUN.h.map(x=>x?'🟩':'🟥');let o='';for(let k=0;k<h.length;k+=10)o+=h.slice(k,k+10).join('')+'\n';return o.trim();};
+function showDailyResult(){$('game').className='';const T=L(),k=RUN.h.filter(x=>x).length;
+  $('game').innerHTML='<div class="res"><h2>'+T.done+'</h2><p>'+T.doneP(RUN.level,k)+'</p><div class="big">'+squares().replace(/\n/g,'<br>')+'</div>'+
+    '<div class="stats"><div><b>'+RUN.score+'</b><span>'+T.score+'</span></div><div><b>'+(stats.top||0)+'</b><span>'+T.best+'</span></div><div><b>'+stats.streak+'</b><span>'+T.st[2]+'</span></div><div><b>'+stats.played+'</b><span>'+T.st[0]+'</span></div></div>'+
+    '<div class="row"><button class="pri" id="bShare">'+T.copy+'</button><button id="bRun">'+T.playRun+'</button></div>'+(RUN.n===TODAY?'<p class="next">'+T.next+untilMidnight()+'</p>':'')+'</div>';
+  $('bShare').onclick=()=>{const t=T.share+' #'+RUN.n+' · '+RUN.score+T.pts+'\n'+squares()+(stats.streak&&RUN.n===TODAY?'\n🔥 '+stats.streak:'')+'\n'+location.href.split('#')[0];
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$('bShare').textContent=L().copied;}).catch(()=>{prompt(L().sel,t);});};
   $('bRun').onclick=()=>{if(!resumeRun())loadRun(false);};}
-function showRunOver(){const T=L(),best=store.get('pc_best',0),nick=store.get('pc_nick','');
-  $('game').innerHTML='<div class="res"><h2>'+(S.timeout?T.timeup:T.over)+'</h2><p>'+T.run+RUN.level+'</p><div class="stats s2"><div><b>'+RUN.score+'</b><span>'+T.score+'</span></div><div><b>'+best+'</b><span>'+T.best+'</span></div></div>'+
+function showRunOver(){$('game').className='';const T=L(),best=store.get('pc_best',0),nick=store.get('pc_nick','');
+  $('game').innerHTML='<div class="res"><h2>'+(S.timeout?T.timeup:T.over)+'</h2><p>'+T.doneP(RUN.level,RUN.h.filter(x=>x).length)+'</p><div class="stats s2"><div><b>'+RUN.score+'</b><span>'+T.score+'</span></div><div><b>'+best+'</b><span>'+T.best+'</span></div></div>'+
     (RUN.newRec?'<p class="nrec">'+T.newrec+'</p>':'')+'<div class="row"><button class="pri" id="bMore">'+T.again+'</button></div>'+
     (RUN.score>0&&!RUN.sent?'<div class="nick"><input id="nick" maxlength="14" placeholder="'+T.nick+'" value="'+esc(nick)+'" autocomplete="nickname"><button id="bSave">'+T.save+'</button></div>':'')+
     '<p class="tip" id="tip"'+(RUN.sent?'':' hidden')+'>'+T.savedTip+'</p></div>';
@@ -285,8 +286,8 @@ function close(){$('over').classList.remove('on');}
 $('over').onclick=e=>{if(e.target.id==='over')close();};addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 function help(){sheet(L().help+'<div class="row"><button class="pri" id="bOk">'+L().play+'</button></div>');$('bOk').onclick=close;}
 $('bHelp').onclick=help;
-$('bArch').onclick=()=>{const T=L(),rows=[];for(let n=TODAY;n>=Math.max(1,TODAY-29);n--){const s=store.get('pc_d_'+n,null);
-    rows.push('<button data-n="'+n+'"><b>'+(n===TODAY?T.today:'')+'#'+n+'</b><span>'+dateOf(n).toLocaleDateString(T.loc,{day:'numeric',month:'short'})+' · '+(s&&s.done?T.solved:s&&s.a&&s.a.length?T.prog:T.newp)+'</span></button>');}
+$('bArch').onclick=()=>{const T=L(),rows=[];for(let n=TODAY;n>=Math.max(1,TODAY-29);n--){const v=store.get(dkey(n),null),s=v&&v.RUN;
+    rows.push('<button data-n="'+n+'"><b>'+(n===TODAY?T.today:'')+'#'+n+'</b><span>'+dateOf(n).toLocaleDateString(T.loc,{day:'numeric',month:'short'})+' · '+(s&&s.over?T.solved+' · '+s.score+T.pts:s?T.prog:T.newp)+'</span></button>');}
   sheet('<h2>'+T.archH+'</h2><p>'+T.archP+'</p><div class="alist"><button data-n="p"><b>'+T.runMode+'</b><span>'+T.runSub+'</span></button>'+rows.join('')+'</div>');
   $('sheet').querySelector('.alist').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;close();if(b.dataset.n==='p'){if(!resumeRun())loadRun(false);}else loadDaily(+b.dataset.n);};};
 $('bLang').onclick=()=>{LANG=LANG==='pt'?'en':'pt';try{localStorage.setItem('pc_lang',LANG);}catch(e){}render();};
